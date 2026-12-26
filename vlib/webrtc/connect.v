@@ -319,6 +319,7 @@ fn (mut pc PeerConnection) watch() {
 		}
 		if sctp_active {
 			state := association.state()
+			// known difference from W3C, where only ICE and DTLS decide this state
 			if state == .aborted {
 				next = .failed
 			}
